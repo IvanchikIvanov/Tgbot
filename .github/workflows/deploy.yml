@@ -1,0 +1,56 @@
+name: Deploy Telegram Bot
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt
+    
+    - name: Run tests (optional)
+      run: |
+        python -c "import bot; import database; print('OK')"
+    
+    # Пример деплоя на Railway
+    # Раскомментируйте и настройте, если используете Railway
+    # - name: Deploy to Railway
+    #   uses: bervProject/railway-deploy@v1.0.0
+    #   with:
+    #     railway_token: ${{ secrets.RAILWAY_TOKEN }}
+    #     service: telegram-bot
+    
+    # Пример деплоя на Render
+    # Раскомментируйте и настройте, если используете Render
+    # - name: Deploy to Render
+    #   uses: johnbeynon/render-deploy@v0.0.7
+    #   with:
+    #     service-id: ${{ secrets.RENDER_SERVICE_ID }}
+    #     api-key: ${{ secrets.RENDER_API_KEY }}
+    
+    # Пример деплоя через Docker на любой хостинг
+    - name: Build Docker image
+      run: |
+        docker build -t telegram-bot:latest .
+    
+    - name: Show deployment info
+      run: |
+        echo "Docker образ собран успешно!"
+        echo "Для деплоя используйте один из вариантов:"
+        echo "1. Railway: https://railway.app"
+        echo "2. Render: https://render.com"
+        echo "3. Fly.io: https://fly.io"
+        echo "4. VPS: docker run -e BOT_TOKEN=\$BOT_TOKEN telegram-bot:latest"
